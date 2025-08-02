@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - FailForward</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="form-container">
+    <h2>Register</h2>
+    <form id="register-form">
+      <input type="text" name="name" placeholder="Name" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="password" name="password" placeholder="Password" required minlength="6">
+      <select name="gender" required>
+        <option value="">Gender</option>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+        <option value="other">Other</option>
+      </select>
+      <input type="number" name="age" placeholder="Age" min="13" max="120" required>
+      <button type="submit">Register</button>
+    </form>
+    <p>Already have an account? <a href="login.html">Login</a></p>
+    <div id="register-toast"></div>
+  </main>
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/register.js"></script>
+</body>
+</html>

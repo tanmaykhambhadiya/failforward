@@ -1,0 +1,60 @@
+# FailForward Backend API Endpoints
+
+## Auth
+POST   /api/register         - Register a new user
+POST   /api/login            - Login and get JWT token
+
+## Profile
+GET    /api/profile/         - Get user profile (auth required)
+PATCH  /api/profile/status   - Update user status (auth required)
+
+## Stories
+POST   /api/stories/         - Post a new story (auth required)
+GET    /api/stories/         - Get all stories
+GET    /api/stories/<id>/    - Get single story by ID
+POST   /api/stories/<id>/comment   - Add comment to story (auth required)
+POST   /api/stories/comments/<comment_id>/upvote   - Upvote a comment (auth required)
+
+## Mental Health
+POST   /api/mental/checkin   - Mood check-in (auth required)
+GET    /api/mental/journal/  - Get user's mood journal (auth required)
+
+# FailForward Backend Overview
+
+# Backend Folder Details
+
+app.py: 
+    - Entry point for the Flask application.
+    - Loads environment variables and config.
+    - Registers all API blueprints (auth, profile, stories, mental).
+    - Starts the Flask server.
+
+db.py:
+    - Connects to MongoDB using the URI from .env.
+    - Exposes collections: users, stories, comments, checkins.
+    - Handles database name extraction from URI.
+
+models/:
+    - Contains Pydantic models for request data validation.
+    - user.py: Validates registration and login data.
+    - story.py: Validates story creation data.
+
+routes/:
+    - Contains all API endpoint logic, split by feature.
+    - auth.py: User registration and login endpoints.
+    - profile.py: Profile info and status update endpoints.
+    - stories.py: Story CRUD, comments, upvotes endpoints.
+    - mental.py: Mood check-in and journal endpoints.
+
+utils/:
+    - Helper functions and utilities.
+    - auth.py: JWT token generation, login_required decorator.
+    - username.py: Anonymous username generator for new users.
+
+requirements.txt:
+    - Lists all Python dependencies for the backend.
+
+.env:
+    - Stores secrets (JWT key) and MongoDB URI for secure config.
+
+

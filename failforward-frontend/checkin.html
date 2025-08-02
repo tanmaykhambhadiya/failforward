@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mood Check-In - FailForward</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="form-container">
+    <h2>Mood Check-In</h2>
+    <form id="checkin-form">
+      <select name="mood" required>
+        <option value="">Mood</option>
+        <option value="happy">Happy</option>
+        <option value="sad">Sad</option>
+        <option value="anxious">Anxious</option>
+        <option value="okay">Okay</option>
+      </select>
+      <textarea name="note" placeholder="Optional note..."></textarea>
+      <button type="submit">Check In</button>
+    </form>
+    <div id="checkin-toast"></div>
+  </main>
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/checkin.js"></script>
+</body>
+</html>

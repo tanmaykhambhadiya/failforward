@@ -1,0 +1,270 @@
+{
+	"info": {
+		"_postman_id": "c7e3f8a9-5d6b-4b3c-8d2a-1e2f3a4b5c6d",
+		"name": "FailForward API",
+		"description": "API collection for the FailForward platform - a failure-sharing and mental health support platform",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Register User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"John Doe\",\n    \"email\": \"john@example.com\",\n    \"password\": \"password123\",\n    \"gender\": \"male\",\n    \"age\": 25\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/register",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "register"]
+						},
+						"description": "Register a new user in the system"
+					}
+				},
+				{
+					"name": "Login User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);",
+									"if (jsonData.token) {",
+									"    pm.environment.set('authToken', jsonData.token);",
+									"}"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"john@example.com\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/login",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "login"]
+						},
+						"description": "Login and get JWT token"
+					}
+				}
+			]
+		},
+		{
+			"name": "Profile",
+			"item": [
+				{
+					"name": "Get Profile",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/profile",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "profile"]
+						},
+						"description": "Get user profile information"
+					}
+				},
+				{
+					"name": "Update Status",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"status\": \"healing\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/profile/status",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "profile", "status"]
+						},
+						"description": "Update user's current status"
+					}
+				}
+			]
+		},
+		{
+			"name": "Stories",
+			"item": [
+				{
+					"name": "Create Story",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"My First Failure Story\",\n    \"content\": \"This is my story of failure and learning...\",\n    \"category\": \"personal\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/stories",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "stories"]
+						},
+						"description": "Create a new story"
+					}
+				},
+				{
+					"name": "Get All Stories",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/stories",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "stories"]
+						},
+						"description": "Get all stories"
+					}
+				},
+				{
+					"name": "Get Story by ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/stories/{{storyId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "stories", "{{storyId}}"]
+						},
+						"description": "Get a single story by ID"
+					}
+				},
+				{
+					"name": "Add Comment",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"content\": \"Great story, thanks for sharing!\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/stories/{{storyId}}/comment",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "stories", "{{storyId}}", "comment"]
+						},
+						"description": "Add a comment to a story"
+					}
+				},
+				{
+					"name": "Upvote Comment",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/stories/comments/{{commentId}}/upvote",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "stories", "comments", "{{commentId}}", "upvote"]
+						},
+						"description": "Upvote a comment"
+					}
+				}
+			]
+		},
+		{
+			"name": "Mental Health",
+			"item": [
+				{
+					"name": "Mood Check-in",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"mood\": \"happy\",\n    \"note\": \"Feeling great today!\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/mental/checkin",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "mental", "checkin"]
+						},
+						"description": "Submit a mood check-in"
+					}
+				},
+				{
+					"name": "Get Journal",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/mental/journal",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "mental", "journal"]
+						},
+						"description": "Get user's mood journal entries"
+					}
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Share Story - FailForward</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="form-container">
+    <h2>Share Your Story</h2>
+    <form id="story-form">
+      <input type="text" name="title" placeholder="Title" required>
+      <textarea name="content" placeholder="Your story..." required></textarea>
+      <select name="category" required>
+        <option value="">Category</option>
+        <option value="academic">Academic</option>
+        <option value="personal">Personal</option>
+        <option value="professional">Professional</option>
+      </select>
+      <button type="submit">Share</button>
+    </form>
+    <div id="story-toast"></div>
+  </main>
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/share.js"></script>
+</body>
+</html>
